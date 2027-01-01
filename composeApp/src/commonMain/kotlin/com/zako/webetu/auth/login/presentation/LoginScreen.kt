@@ -123,7 +123,7 @@ private fun LoginScreen(
 
     NetworkSquaresEffect(
         squaresCount = 9,
-        squaresColor = MaterialTheme.colorScheme.background.copy(alpha = 0.05f),
+        squaresColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.13f),
         linesWight = 3f,
         modifier = modifier.verticalScroll(verticalState)
     ) {
@@ -340,7 +340,7 @@ private fun HeadLine() {
             modifier = Modifier.padding(start = 16.dp, top = 48.dp),
             text = stringResource(Res.string.enterprise_resource),
             style = MaterialTheme.typography.headlineLarge,
-            color = contentColorFor(MaterialTheme.colorScheme.primary),
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
             fontWeight = FontWeight.ExtraBold,
         )
         Text(
@@ -371,7 +371,7 @@ private fun NetworkSquaresEffect(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.primary)
+            .background(MaterialTheme.colorScheme.primaryContainer)
             .drawBehind {
                 val canvasWidth = size.width
                 val canvasHeight = size.height
@@ -404,6 +404,23 @@ private fun NetworkSquaresEffect(
                         strokeWidth = linesWight
                     )
                 }
+
+                // Quiet four-leaf clover watermark, inspired by the requested anime palette.
+                val cloverCenter = Offset(canvasWidth - 76.dp.toPx(), 126.dp.toPx())
+                val petal = 13.dp.toPx()
+                val spread = 15.dp.toPx()
+                val cloverColor = Color(0xFF39BDB3).copy(alpha = 0.20f)
+                drawCircle(cloverColor, petal, cloverCenter + Offset(-spread, -spread))
+                drawCircle(cloverColor, petal, cloverCenter + Offset(spread, -spread))
+                drawCircle(cloverColor, petal, cloverCenter + Offset(-spread, spread))
+                drawCircle(cloverColor, petal, cloverCenter + Offset(spread, spread))
+                drawCircle(Color(0xFFFF7182).copy(alpha = 0.28f), 3.dp.toPx(), cloverCenter)
+                drawLine(
+                    color = cloverColor,
+                    start = cloverCenter + Offset(0f, spread),
+                    end = cloverCenter + Offset(13.dp.toPx(), 43.dp.toPx()),
+                    strokeWidth = 3.dp.toPx()
+                )
             }
     ) {
         Image(
