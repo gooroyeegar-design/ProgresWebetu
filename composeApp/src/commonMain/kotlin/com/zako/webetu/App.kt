@@ -24,7 +24,7 @@ fun App(
 ) {
     val rootNavController = rememberNavController()
     WebetuTheme(
-        darkTheme = false,
+        darkTheme = true,
     ) {
         val snackbarHostState = remember { SnackbarHostState() }
         val scope = rememberCoroutineScope()
